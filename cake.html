@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Savage Cake</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #ffd6ec, #ffeef8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .cake {
+            position: relative;
+            cursor: pointer;
+            margin: auto;
+        }
+
+        /* Layers */
+        .layer {
+            margin: auto;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .layer1 {
+            width: 260px;
+            height: 80px;
+            background: #ff69b4;
+            box-shadow: 0 8px 0 #d1478a;
+        }
+
+        .layer2 {
+            width: 200px;
+            height: 70px;
+            background: #ff85c1;
+            top: -20px;
+            box-shadow: 0 8px 0 #cc5c99;
+        }
+
+        .layer3 {
+            width: 140px;
+            height: 60px;
+            background: #ffa3d1;
+            top: -40px;
+            box-shadow: 0 8px 0 #b3477e;
+        }
+
+        /* Icing */
+        .icing {
+            position: absolute;
+            top: -15px;
+            width: 100%;
+            height: 25px;
+            background: white;
+            border-radius: 15px;
+        }
+
+        /* Text */
+        .text {
+            position: absolute;
+            top: 25px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Candle */
+        .candle {
+            position: absolute;
+            width: 12px;
+            height: 40px;
+            background: #444;
+            top: -90px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .flame {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 18px;
+            background: orange;
+            border-radius: 50%;
+            animation: flicker 0.2s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from { transform: translateX(-50%) scale(1); opacity: 1; }
+            to { transform: translateX(-50%) scale(1.2); opacity: 0.8; }
+        }
+
+        .note {
+            margin-top: 30px;
+            font-size: 16px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <div class="cake" onclick="explode()">
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="layer layer3">
+            <div class="icing"></div>
+        </div>
+
+        <div class="layer layer2">
+            <div class="icing"></div>
+        </div>
+
+        <div class="layer layer1">
+            <div class="icing"></div>
+            <div class="text" id="cakeText">you booty</div>
+        </div>
+
+    </div>
+
+    <div class="note">click the cake</div>
+</div>
+
+<script>
+    function explode() {
+        document.getElementById("cakeText").innerText = "fuck you 😈";
+        startConfetti();
+    }
+
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let pieces = [];
+
+    function startConfetti() {
+        for (let i = 0; i < 200; i++) {
+            pieces.push({
+                x: Math.random() * canvas.width,
+                y: -10,
+                size: Math.random() * 8 + 4,
+                speed: Math.random() * 3 + 2,
+                color: `hsl(${Math.random() * 360}, 100%, 50%)`
+            });
+        }
+        animate();
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p, index) => {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+            p.y += p.speed;
+
+            if (p.y > canvas.height) {
+                pieces.splice(index, 1);
+            }
+        });
+
+        if (pieces.length > 0) {
+            requestAnimationFrame(animate);
+        }
+    }
+</script>
+
+</body>
+</html>
